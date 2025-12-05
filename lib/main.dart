@@ -16,7 +16,6 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primaryColor: const Color(0xFF0066FF),
         scaffoldBackgroundColor: Colors.white,
-        fontFamily: 'Raleway'
       ),
       home: const LoginScreen(),
     );

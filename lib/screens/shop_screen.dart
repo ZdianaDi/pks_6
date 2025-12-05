@@ -4,8 +4,10 @@ import '../widgets/product_card.dart';
 
 class ShopScreen extends StatelessWidget {
   final List<Product> products;
+  final Function(String) onToggleFavorite;  
+  final Function(String) onToggleCart; 
 
-  const ShopScreen({super.key, required this.products});
+  const ShopScreen({super.key, required this.products, required this.onToggleFavorite, required this.onToggleCart,});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,7 @@ class ShopScreen extends StatelessWidget {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF0066FF).withOpacity(0.1),
+                      color: const Color(0xFF0066FF).withValues(alpha: 0.01),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: const Text(
@@ -62,8 +64,15 @@ class ShopScreen extends StatelessWidget {
                   ),
                   itemCount: products.length,
                   itemBuilder: (context, index) {
+                    final product = products[index];
                     return ProductCard(
-                      product: products[index],
+                      product: product,
+                      onFavoritePressed: () {  
+                        onToggleFavorite(product.id);
+                      },
+                      onCartPressed: () {      
+                        onToggleCart(product.id);
+                      },
                     );
                   },
                 ),

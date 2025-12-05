@@ -3,8 +3,10 @@ import '../models/product.dart';
 
 class ProductCard extends StatelessWidget {
   final Product product;
+  final VoidCallback onFavoritePressed; 
+  final VoidCallback onCartPressed; 
 
-  const ProductCard({super.key, required this.product});
+  const ProductCard({super.key, required this.product, required this.onFavoritePressed, required this.onCartPressed,});
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +48,7 @@ class ProductCard extends StatelessWidget {
                     top: 8,
                     left: 8,
                     child: _OutlineIcon(
+                      onTap: onFavoritePressed, 
                       icon: Icons.favorite_border,
                       color: product.isFavourite ? Colors.red : Colors.white,
                     ),
@@ -54,6 +57,7 @@ class ProductCard extends StatelessWidget {
                     left: 8,
                     bottom: 8,
                     child: _OutlineIcon(
+                      onTap: onCartPressed,
                       icon: Icons.shopping_bag_outlined,
                       color: product.isInCart ? Colors.red : Colors.white,
                     ),
@@ -99,11 +103,13 @@ class ProductCard extends StatelessWidget {
 class _OutlineIcon extends StatelessWidget {
   final IconData icon;
   final Color color;
-  const _OutlineIcon({required this.icon, required this.color});
+  final VoidCallback? onTap;
+  const _OutlineIcon({required this.icon, required this.color, this.onTap,});
 
   @override
   Widget build(BuildContext context) {
-    return Center(
+    return GestureDetector(
+      onTap: onTap, 
       child: Icon(icon, color: color, size: 20),
     );
   }

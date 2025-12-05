@@ -16,20 +16,20 @@ class _MainScreenState extends State<MainScreen> {
 
   final List<Product> _products = [
     Product(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: '1',
       imageAsset: 'lib/assets/images/itemplaceholder.png',
       title: 'Lorem ipsum dolor sit amet consectetur',
       price: '\$37.00',
     ),
     Product(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: '2',
       imageAsset: 'lib/assets/images/itemplaceholder.png',
       title: 'Lorem ipsum dolor sit amet consectetur',
       price: '\$37.00',
       isFavourite: true,
     ),
     Product(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: '3',
       imageAsset: 'lib/assets/images/itemplaceholder.png',
       title: 'Lorem ipsum dolor sit amet consectetur',
       price: '\$37.00',
@@ -37,26 +37,26 @@ class _MainScreenState extends State<MainScreen> {
       isInCart: true,
     ),
     Product(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: '4',
       imageAsset: 'lib/assets/images/itemplaceholder.png',
       title: 'Lorem ipsum dolor sit amet consectetur',
       price: '\$37.00',
     ),
     Product(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: '5',
       imageAsset: 'lib/assets/images/itemplaceholder.png',
       title: 'Lorem ipsum dolor sit amet consectetur',
       price: '\$37.00',
       isInCart: true,
     ),
     Product(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: '6',
       imageAsset: 'lib/assets/images/itemplaceholder.png',
       title: 'Lorem ipsum dolor sit amet consectetur',
       price: '\$37.00',
     ),
     Product(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: '7',
       imageAsset: 'lib/assets/images/itemplaceholder.png',
       title: 'Lorem ipsum dolor sit amet consectetur',
       price: '\$37.00',
@@ -66,8 +66,44 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     final screens = [
-      ShopScreen(products: _products),
-      FavouritesScreen(products: _products),
+      ShopScreen(
+         products: _products,
+        onToggleFavorite: (productId) {
+          setState(() {
+            final index = _products.indexWhere((p) => p.id == productId);
+            if (index != -1) {
+              _products[index].isFavourite = !_products[index].isFavourite;
+            }
+          });
+        },
+        onToggleCart: (productId) {
+          setState(() {
+            final index = _products.indexWhere((p) => p.id == productId);
+            if (index != -1) {
+              _products[index].isInCart = !_products[index].isInCart;
+            }
+          });
+        },
+      ),
+      FavouritesScreen(
+        products: _products,
+        onToggleFavorite: (productId) {
+          setState(() {
+            final index = _products.indexWhere((p) => p.id == productId);
+            if (index != -1) {
+              _products[index].isFavourite = !_products[index].isFavourite;
+            }
+          });
+        },
+        onToggleCart: (productId) {
+          setState(() {
+            final index = _products.indexWhere((p) => p.id == productId);
+            if (index != -1) {
+              _products[index].isInCart = !_products[index].isInCart;
+            }
+          });
+        },
+      ),
       CartScreen(products: _products),
     ];
 

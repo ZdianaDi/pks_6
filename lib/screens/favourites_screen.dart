@@ -4,8 +4,10 @@ import '../widgets/product_card.dart';
 
 class FavouritesScreen extends StatelessWidget {
   final List<Product> products;
+  final Function(String) onToggleFavorite;  
+  final Function(String) onToggleCart;  
 
-  const FavouritesScreen({super.key, required this.products});
+  const FavouritesScreen({super.key, required this.products, required this.onToggleFavorite, required this.onToggleCart});
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +44,13 @@ class FavouritesScreen extends StatelessWidget {
                   itemCount: favouriteProducts.length,
                   itemBuilder: (context, index) {
                     return ProductCard(
-                      product: products[index],
+                      product: favouriteProducts[index],
+                      onFavoritePressed: () {
+                        onToggleFavorite(favouriteProducts[index].id);
+                      },
+                      onCartPressed: () {
+                        onToggleCart(favouriteProducts[index].id);     
+                      },
                     );
                   },
                 ),
